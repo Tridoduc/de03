@@ -5,3 +5,4 @@
 
 ## CI/CD
 - Push lên `main` hoặc merge PR chạy `.github/workflows/deploy.yml` (kiểm tra cú pháp PHP + gọi Render Deploy Hook nếu có secret).
+- Feature branch: feature/add-users
