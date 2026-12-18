@@ -1,0 +1,39 @@
+services:
+  app:
+    build: .
+    image: tridoduc/de03-bookstore:1.0
+    container_name: de03_bookstore_app
+    ports:
+      - "8080:80"
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: bookstore
+      DB_USER: app_user
+      DB_PASS: app_pass
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  db:
+    image: mysql:8.0
+    container_name: de03_bookstore_db
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_DATABASE: bookstore
+      MYSQL_USER: app_user
+      MYSQL_PASSWORD: app_pass
+    volumes:
+      - de03_mysql_data:/var/lib/mysql
+      - ./database/bookstore.sql:/docker-entrypoint-initdb.d/bookstore.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot_password"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  de03_mysql_data:
+    name: de03_mysql_data
