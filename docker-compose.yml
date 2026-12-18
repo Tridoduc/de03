@@ -1,7 +1,7 @@
-services:
+﻿services:
   app:
     build: .
-    image: tridoduc/de03-bookstore:1.0
+    image: ddtris/de03-bookstore:1.0
     container_name: de03_bookstore_app
     ports:
       - "8080:80"
